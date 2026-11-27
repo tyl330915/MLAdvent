@@ -123,7 +123,7 @@
         btn.setAttribute("aria-disabled", "true");
       }
 
-      btn.style.left = pct(pos[0], IMG_W);
+btn.style.left = pct(pos[0], IMG_W);
       btn.style.top = pct(pos[1], IMG_H);
       btn.style.width = pct(pos[2], IMG_W);
       btn.style.height = pct(pos[3], IMG_H);
@@ -136,13 +136,32 @@
     });
   }
 
+  const EARLY_MESSAGES = [
+    "Not yet! December {d} is coming soon...",
+    "Patience, young adventurer! This door waits.",
+    "The elves are still wrapping this one up...",
+    "Santa says: Come back on December {d}!",
+    "This door's gift is still in the sleigh!",
+    "Time travel is hard. Try December {d}.",
+    "The surprise is hiding from time travelers!",
+    "December {d} is the magic word!",
+    "Keep the secret! It opens December {d}.",
+    "Snow's still falling on December {d}...",
+    "The reindeer need more time to deliver it!",
+    "Countdown to December {d} begins now!",
+    "This door knows you're impatient! December {d}.",
+    "The elves said: Come back then, not now!",
+    "December {d}... mark your calendar!"
+  ];
+
+  function getEarlyMessage(num) {
+    const template = EARLY_MESSAGES[Math.floor(Math.random() * EARLY_MESSAGES.length)];
+    return template.replace(/{d}/g, num);
+  }
+
   function handleDoor(num) {
     if (!isUnlocked(num)) {
-      showToast(
-        num === 25
-          ? "The tree opens on December 25."
-          : "Door " + num + " opens on December " + num + "."
-      );
+      showToast(getEarlyMessage(num));
       return;
     }
     openDoor(num);
