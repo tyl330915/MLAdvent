@@ -70,11 +70,19 @@
     return new Date().getDate();
   }
 
-  const TODAY = resolveToday();
   const UNLOCK_ALL = false;
+  const today = new Date();
+  const TODAY = resolveToday();
+  const MONTH = today.getMonth();
+  const IS_DECEMBER = MONTH === 11;
+  const IS_AFTER_DECEMBER = MONTH > 11;
 
   function isUnlocked(num) {
-    return UNLOCK_ALL || num <= TODAY;
+    if (UNLOCK_ALL) return true;
+    if (IS_AFTER_DECEMBER) return true;
+    if (IS_DECEMBER && num <= TODAY) return true;
+    if (num === 25 && IS_DECEMBER && TODAY === 25) return true;
+    return false;
   }
 
   function pct(value, total) {
