@@ -72,18 +72,21 @@
 
   const UNLOCK_ALL = false;
   const today = new Date();
-  const TODAY = resolveToday();
+  const YEAR = today.getFullYear();
   const MONTH = today.getMonth();
-  const IS_DECEMBER = MONTH === 11;
-  const IS_AFTER_DECEMBER = MONTH > 11;
+  const IS_DECEMBER_2026 = YEAR === 2026 && MONTH === 11;
+  const IS_AFTER_DECEMBER_2026 = (YEAR > 2026) || (YEAR === 2026 && MONTH > 11);
+  const TODAY = IS_DECEMBER_2026 ? Math.min(resolveToday(), 25) : 0;
 
   function isUnlocked(num) {
     if (UNLOCK_ALL) return true;
-    if (IS_AFTER_DECEMBER) return true;
-    if (IS_DECEMBER && num <= TODAY) return true;
-    if (num === 25 && IS_DECEMBER && TODAY === 25) return true;
+    if (IS_AFTER_DECEMBER_2026) return true;
+    if (IS_DECEMBER_2026 && num <= TODAY) return true;
+    if (num === 25 && IS_DECEMBER_2026 && TODAY === 25) return true;
     return false;
   }
+
+  const ALLOW_HIGHLIGHT = IS_DECEMBER_2026;
 
   function pct(value, total) {
     return (value / total) * 100 + "%";
@@ -101,7 +104,7 @@
   }
 
   function buildHotspots() {
-    const highlightDay = Math.min(Math.max(TODAY, 1), 25);
+    const highlightDay = ALLOW_HIGHLIGHT ? Math.min(Math.max(TODAY, 1), 25) : 0;
 
     Object.keys(DOOR_POSITIONS).forEach(function (key) {
       const num = parseInt(key, 10);
@@ -111,7 +114,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "hotspot" + (unlocked ? "" : " locked");
-      if (num === highlightDay) {
+      if (ALLOW_HIGHLIGHT && num === highlightDay) {
         btn.classList.add("today");
       }
       btn.setAttribute("data-num", String(num));
